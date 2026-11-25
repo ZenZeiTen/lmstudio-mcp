@@ -1,0 +1,57 @@
+{
+  "name": "lmstudio-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for full control of LM Studio: server, models, hardware-aware load-settings optimizer, benchmarks, chat, embeddings, downloads, runtimes",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/optimizer.test.js",
+    "bundle": "esbuild src/index.ts --bundle --platform=node --target=node18 --format=esm --outfile=bundle/lmstudio-mcp.mjs --banner:js=\"import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);\"",
+    "pack:mcpb": "npm run bundle && node scripts/pack-mcpb.mjs",
+    "smoke": "node scripts/smoke.mjs bundle/lmstudio-mcp.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@lmstudio/sdk": "^2.1.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "@types/node": "^26.6.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "bin": {
+    "lmstudio-mcp": "bundle/lmstudio-mcp.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Ricardo Sandy Aries",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ZenZeiTen/lmstudio-mcp.git"
+  },
+  "homepage": "https://github.com/ZenZeiTen/lmstudio-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/ZenZeiTen/lmstudio-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "lmstudio",
+    "lm-studio",
+    "local-llm",
+    "llama.cpp",
+    "claude"
+  ],
+  "mcpName": "io.github.ZenZeiTen/lmstudio-mcp",
+  "files": [
+    "bundle",
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "lmstudio-mcp",
+  "display_name": "LM Studio Control",
+  "version": "1.0.0",
+  "description": "Full control of LM Studio: HTTP server, models, hardware-aware load-settings optimization, benchmarks, chat, embeddings, downloads and runtimes.",
+  "long_description": "Unofficial MCP server for LM Studio 0.4+, built on the official @lmstudio/sdk. Start and stop the OpenAI-compatible server, load and unload models with 22 load settings (context length, GPU offload, KV-cache quantization, Flash Attention, parallel slots and more), and let the optimizer pick the best settings for your GPU using LM Studio's own memory estimator. Measure real tokens per second, chat with local models, create embeddings, search and download models, and switch runtime engines. Not affiliated with LM Studio / Element Labs.",
+  "author": {
+    "name": "Ricardo Sandy Aries",
+    "url": "https://github.com/ZenZeiTen"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZenZeiTen/lmstudio-mcp"
+  },
+  "homepage": "https://github.com/ZenZeiTen/lmstudio-mcp",
+  "documentation": "https://github.com/ZenZeiTen/lmstudio-mcp#readme",
+  "support": "https://github.com/ZenZeiTen/lmstudio-mcp/issues",
+  "icon": "icon.png",
+  "license": "MIT",
+  "keywords": ["lmstudio", "lm-studio", "local-llm", "llama.cpp", "gguf", "inference", "gpu", "optimization"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.mjs"],
+      "env": {
+        "LMSTUDIO_HTTP_PORT": "${user_config.http_port}",
+        "LMSTUDIO_BASE_URL": "${user_config.base_url}",
+        "LMSTUDIO_API_TOKEN": "${user_config.api_token}",
+        "LMS_CLI_PATH": "${user_config.lms_cli_path}",
+        "LMSTUDIO_AUTO_WAKE": "${user_config.auto_wake}"
+      }
+    }
+  },
+  "user_config": {
+    "http_port": {
+      "type": "number",
+      "title": "HTTP server port",
+      "description": "Port of LM Studio's OpenAI-compatible server.",
+      "default": 1234,
+      "min": 1,
+      "max": 65535,
+      "required": false
+    },
+    "base_url": {
+      "type": "string",
+      "title": "Remote LM Studio address (optional)",
+      "description": "Leave empty to use LM Studio on this computer. To control another machine: ws://192.168.1.20:1234",
+      "default": "",
+      "required": false
+    },
+    "api_token": {
+      "type": "string",
+      "title": "API token (optional)",
+      "description": "Only needed if 'Require authentication' is on in LM Studio's server settings.",
+      "sensitive": true,
+      "default": "",
+      "required": false
+    },
+    "lms_cli_path": {
+      "type": "string",
+      "title": "lms CLI path (optional)",
+      "description": "Leave empty to use ~/.lmstudio/bin/lms.",
+      "default": "",
+      "required": false
+    },
+    "auto_wake": {
+      "type": "boolean",
+      "title": "Wake LM Studio automatically",
+      "description": "Start LM Studio's background service with 'lms daemon up' when it is not running.",
+      "default": true,
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "lmstudio_status", "description": "App version, HTTP server state, loaded models" },
+    { "name": "lmstudio_hardware", "description": "GPUs, VRAM, RAM, CPU and runtime engine compatibility" },
+    { "name": "lmstudio_server_start", "description": "Start the OpenAI-compatible HTTP server" },
+    { "name": "lmstudio_server_stop", "description": "Stop the HTTP server" },
+    { "name": "lmstudio_list_models", "description": "List downloaded models" },
+    { "name": "lmstudio_list_loaded", "description": "Loaded models with live load settings" },
+    { "name": "lmstudio_load_model", "description": "Load a model with explicit settings" },
+    { "name": "lmstudio_unload_model", "description": "Unload one or all models" },
+    { "name": "lmstudio_estimate_memory", "description": "LM Studio's VRAM/RAM estimate for a configuration" },
+    { "name": "lmstudio_optimize_settings", "description": "Find and apply the best load settings for your hardware" },
+    { "name": "lmstudio_benchmark", "description": "Measure tokens per second and time to first token" },
+    { "name": "lmstudio_chat", "description": "Chat with a local model" },
+    { "name": "lmstudio_embed", "description": "Create embeddings" },
+    { "name": "lmstudio_count_tokens", "description": "Count tokens with the model's tokenizer" },
+    { "name": "lmstudio_search_models", "description": "Search the catalog with fit estimates" },
+    { "name": "lmstudio_download_model", "description": "Download a model in the background" },
+    { "name": "lmstudio_download_status", "description": "Download progress and cancel" },
+    { "name": "lmstudio_runtime_engines", "description": "List and select inference engines" },
+    { "name": "lmstudio_cli", "description": "Run any lms CLI command" }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}
